@@ -292,7 +292,7 @@ precision highp float;in vec3 vC;in float vS;out vec4 o;void main(){float a=1.-s
   /* lower the resolution if a device cannot keep up */
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();on=false;cv.style.display='none';cv.parentNode.classList.remove('live')});
   var last=0,sum=0,cnt=0,t0=0;
-  (function loop(t){t=t||0;if(!t0)t0=t;now=t-t0+LEAD;if(on){draw(now);var dt=t-last;if(dt>0&&dt<200){sum+=dt;if(++cnt===40){if(sum/40>24&&Q>.45){Q*=.78;size()}sum=cnt=0}}}last=t;requestAnimationFrame(loop)})(0);
+  (function loop(t){t=t||0;if(!t0)t0=t;now=t-t0+LEAD;if(on){draw(now);var dt=t-last;if(dt>0&&dt<200){sum+=dt;if(++cnt===40){if(sum/40>24&&Q>.45){Q*=.78;size();draw(now)}sum=cnt=0}}}last=t;requestAnimationFrame(loop)})(0);
   return true;
 }
 
